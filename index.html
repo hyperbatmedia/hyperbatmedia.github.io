@@ -272,6 +272,14 @@
   .flinks { display: flex; gap: 18px; flex-wrap: wrap; } .flinks a { color: var(--muted); } .flinks a:hover { color: var(--text); }
   footer .in { max-width: var(--w); margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
 
+  /* À la une : éléments mis en vedette depuis l'admin de la vitrine (Mise en avant). */
+  .fbadge { display: inline-block; margin-right: 6px; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #3d7be0; color: #fff; vertical-align: middle; white-space: nowrap; }
+  #feat .fcards { display: grid; gap: 10px; }
+  #feat .card { display: block; }
+  #feat .card .t { padding: 10px 12px 12px; }
+  #feat .card .desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13px; }
+  #feat .card .btn { margin-top: 8px; font-size: 14px; padding: 7px 14px; }
+  @media (min-width: 961px) { main#view-home.has-feat { grid-template-columns: minmax(0, 1fr) 400px; } }
   @media (max-width: 960px) {
     main { grid-template-columns: 1fr; }
     .bar { gap: 8px 12px; padding-bottom: 8px; padding-top: 8px; }
@@ -361,6 +369,10 @@
       <h2 data-i18n="pack.title">Pack du mois</h2>
       <div class="body pack" id="packBody"><p class="state" data-i18n="loading">Chargement…</p></div>
     </section>
+    <section class="box" id="feat" hidden>
+      <h2 data-i18n="feat.title">À la une</h2>
+      <div class="body"><div class="cards fcards" id="featList"></div></div>
+    </section>
 
   </div>
 </main>
@@ -430,6 +442,7 @@ var CONFIG = {
 var I18N = {
   fr: {
     'nav.bob': 'Thèmes de Bob', 'bob.main': 'Thèmes HyperBat', 'bob.others': 'Autres thèmes de Bob', 'bob.mainDesc': 'Le thème HyperBat de Bob, sur GitHub.',
+    'feat.title': 'À la une', 'feat.new': '✨ Nouveau', 'feat.top': '⭐ À la une', 'feat.must': '🔥 À ne pas manquer', 'feat.watch': '▶ Voir la vidéo',
     'tutos.all': 'Tous les tutos', 'tutos.page': 'Tutoriels', 'tools.open': 'Ouvrir', 'tools.dl': 'Télécharger',
     'nav.home': 'Accueil', 'nav.vitrine': 'Vitrine HyperBat Media', 'nav.tutos': 'Tutos', 'nav.forum': 'Forum', 'nav.tools': 'Outils', 'nav.creators': 'Créateurs', 'ph.tutos.t': 'Tutoriels', 'ph.tutos.d': 'Apprenez à créer et à installer des thèmes, pas à pas.', 'ph.outils.t': 'Outils', 'ph.outils.d': 'Les outils de la communauté pour créer, éditer et installer vos thèmes.', 'ph.creators.t': 'Les créateurs', 'ph.creators.d': 'Les thèmes, outils et tutos de la communauté, par créateur.', 'ph.thanks.t': 'Remerciements', 'ph.thanks.d': 'Merci à toutes les personnes qui font vivre HyperBat.', 'ph.bob.t': 'Thèmes de Bob', 'ph.bob.d': 'Le thème HyperBat et les autres thèmes de Bob.', 'nav.resources': 'Ressources', 'nav.community': 'Communauté', 'fo.title': 'Le forum', 'fo.soon': 'Posez vos questions, présentez vos créations et échangez avec la communauté sur le forum.', 'fo.open': 'Ouvrir le forum', 'nav.thanks': 'Remerciements', 'th.title': 'Remerciements', 'th.intro': "HyperBat existe grâce à une communauté. Merci à toutes les personnes qui y ont contribué, quelle que soit la place qu'elles y ont prise.", 'th.bob': "HyperBat a été créé par Bob Morane. Des membres de la communauté l'ont ensuite rejoint pour l'aider à grandir. Son thème est aussi proposé dans les téléchargeurs de Batocera et de RetroBat.", 'th.cr.title': 'Les créateurs', 'th.cr.text': "Merci aux créateurs de thèmes et d'outils, qui partagent leur travail avec tout le monde. Les noms sont classés par ordre alphabétique.", 'th.pa.title': 'Les partenaires', 'th.pa.text': 'Merci aux équipes de Batocera, de RetroBat, de ScreenScraper et d\'ARRM, qui font circuler nos thèmes.', 'cr.title': 'Les créateurs', 'cr.intro': 'Les thèmes, outils et tutos de la communauté, par créateur.', 'cr.themes': 'thèmes', 'cr.theme1': 'thème', 'cr.tools': 'Outils', 'cr.tutos': 'Tutos', 'cr.see': 'Voir ses thèmes', 'cr.count': 'créateurs', 'cr.games': 'jeux', 'cr.collection': 'collection', 'cr.collections': 'collections', 'cr.artwork': 'artwork', 'cr.systems': 'système', 'cr.defaults': 'défaut',
     'hero.title': 'Le rétrogaming se partage.', 'hero.sub': 'Découvrez, créez et personnalisez votre expérience de jeu avec la communauté HyperBat.', 'hero.btn': 'Ouvrir la vitrine',
@@ -441,6 +454,7 @@ var I18N = {
   },
   en: {
     'nav.bob': "Bob's Themes", 'bob.main': 'HyperBat themes', 'bob.others': "Bob's other themes", 'bob.mainDesc': "Bob's HyperBat theme, on GitHub.",
+    'feat.title': 'Featured', 'feat.new': '✨ New', 'feat.top': '⭐ Featured', 'feat.must': '🔥 Don’t miss', 'feat.watch': '▶ Watch the video',
     'tutos.all': 'All tutorials', 'tutos.page': 'Tutorials', 'tools.open': 'Open', 'tools.dl': 'Download',
     'nav.home': 'Home', 'nav.vitrine': 'HyperBat Media Showcase', 'nav.tutos': 'Tutorials', 'nav.forum': 'Forum', 'nav.tools': 'Tools', 'nav.creators': 'Creators', 'ph.tutos.t': 'Tutorials', 'ph.tutos.d': 'Learn how to create and install themes, step by step.', 'ph.outils.t': 'Tools', 'ph.outils.d': 'The community\'s tools to create, edit and install your themes.', 'ph.creators.t': 'Creators', 'ph.creators.d': 'The community\'s themes, tools and tutorials, by creator.', 'ph.thanks.t': 'Thanks', 'ph.thanks.d': 'Thank you to everyone who keeps HyperBat alive.', 'ph.bob.t': 'Bob\'s themes', 'ph.bob.d': 'The HyperBat theme and Bob\'s other themes.', 'nav.resources': 'Resources', 'nav.community': 'Community', 'fo.title': 'The forum', 'fo.soon': 'Ask questions, present your creations and chat with the community on the forum.', 'fo.open': 'Open the forum', 'nav.thanks': 'Thanks', 'th.title': 'Thanks', 'th.intro': 'HyperBat exists thanks to a community. Thank you to everyone who has contributed, whatever place they have taken in it.', 'th.bob': "HyperBat was created by Bob Morane. Members of the community then joined him to help it grow. His theme is also available in the Batocera and RetroBat downloaders.", 'th.cr.title': 'The creators', 'th.cr.text': 'Thank you to the theme and tool creators, who share their work with everyone. Names are in alphabetical order.', 'th.pa.title': 'Partners', 'th.pa.text': "Thank you to the Batocera, RetroBat, ScreenScraper and ARRM teams, who help our themes reach more people.", 'cr.title': 'Creators', 'cr.intro': 'The community\'s themes, tools and tutorials, by creator.', 'cr.themes': 'themes', 'cr.theme1': 'theme', 'cr.tools': 'Tools', 'cr.tutos': 'Tutorials', 'cr.see': 'See their themes', 'cr.count': 'creators', 'cr.games': 'games', 'cr.collection': 'collection', 'cr.collections': 'collections', 'cr.artwork': 'artwork', 'cr.systems': 'system', 'cr.defaults': 'default',
     'hero.title': 'Retro gaming is meant to be shared.', 'hero.sub': 'Discover, create and customize your gaming experience with the HyperBat community.', 'hero.btn': 'Open the showcase',
@@ -452,6 +466,7 @@ var I18N = {
   },
   es: {
     'nav.bob': 'Temas de Bob', 'bob.main': 'Temas HyperBat', 'bob.others': 'Otros temas de Bob', 'bob.mainDesc': 'El tema HyperBat de Bob, en GitHub.',
+    'feat.title': 'Destacado', 'feat.new': '✨ Nuevo', 'feat.top': '⭐ Destacado', 'feat.must': '🔥 Imprescindible', 'feat.watch': '▶ Ver el vídeo',
     'tutos.all': 'Todos los tutoriales', 'tutos.page': 'Tutoriales', 'tools.open': 'Abrir', 'tools.dl': 'Descargar',
     'nav.home': 'Inicio', 'nav.vitrine': 'Escaparate HyperBat Media', 'nav.tutos': 'Tutoriales', 'nav.forum': 'Foro', 'nav.tools': 'Herramientas', 'nav.creators': 'Creadores', 'ph.tutos.t': 'Tutoriales', 'ph.tutos.d': 'Aprende a crear e instalar temas, paso a paso.', 'ph.outils.t': 'Herramientas', 'ph.outils.d': 'Las herramientas de la comunidad para crear, editar e instalar tus temas.', 'ph.creators.t': 'Los creadores', 'ph.creators.d': 'Los temas, herramientas y tutoriales de la comunidad, por creador.', 'ph.thanks.t': 'Agradecimientos', 'ph.thanks.d': 'Gracias a todas las personas que mantienen vivo HyperBat.', 'ph.bob.t': 'Temas de Bob', 'ph.bob.d': 'El tema HyperBat y los otros temas de Bob.', 'nav.resources': 'Recursos', 'nav.community': 'Comunidad', 'fo.title': 'El foro', 'fo.soon': 'Haz preguntas, presenta tus creaciones y conversa con la comunidad en el foro.', 'fo.open': 'Abrir el foro', 'nav.thanks': 'Agradecimientos', 'th.title': 'Agradecimientos', 'th.intro': 'HyperBat existe gracias a una comunidad. Gracias a todas las personas que han contribuido, sea cual sea el lugar que hayan ocupado.', 'th.bob': 'HyperBat fue creado por Bob Morane. Después, miembros de la comunidad se unieron para ayudarlo a crecer. Su tema también está disponible en los descargadores de Batocera y RetroBat.', 'th.cr.title': 'Los creadores', 'th.cr.text': 'Gracias a los creadores de temas y herramientas, que comparten su trabajo con todos. Los nombres están en orden alfabético.', 'th.pa.title': 'Socios', 'th.pa.text': 'Gracias a los equipos de Batocera, RetroBat, ScreenScraper y ARRM, que ayudan a que nuestros temas lleguen a más gente.', 'cr.title': 'Los creadores', 'cr.intro': 'Los temas, herramientas y tutoriales de la comunidad, por creador.', 'cr.themes': 'temas', 'cr.theme1': 'tema', 'cr.tools': 'Herramientas', 'cr.tutos': 'Tutoriales', 'cr.see': 'Ver sus temas', 'cr.count': 'creadores', 'cr.games': 'juegos', 'cr.collection': 'colección', 'cr.collections': 'colecciones', 'cr.artwork': 'artwork', 'cr.systems': 'sistema', 'cr.defaults': 'por defecto',
     'hero.title': 'El retrogaming se comparte.', 'hero.sub': 'Descubre, crea y personaliza tu experiencia de juego con la comunidad HyperBat.', 'hero.btn': 'Abrir el escaparate',
@@ -463,6 +478,7 @@ var I18N = {
   },
   pt: {
     'nav.bob': 'Temas do Bob', 'bob.main': 'Temas HyperBat', 'bob.others': 'Outros temas do Bob', 'bob.mainDesc': 'O tema HyperBat de Bob, no GitHub.',
+    'feat.title': 'Em destaque', 'feat.new': '✨ Novo', 'feat.top': '⭐ Em destaque', 'feat.must': '🔥 Imperdível', 'feat.watch': '▶ Ver o vídeo',
     'tutos.all': 'Todos os tutoriais', 'tutos.page': 'Tutoriais', 'tools.open': 'Abrir', 'tools.dl': 'Descarregar',
     'nav.home': 'Início', 'nav.vitrine': 'Vitrine HyperBat Media', 'nav.tutos': 'Tutoriais', 'nav.forum': 'Fórum', 'nav.tools': 'Ferramentas', 'nav.creators': 'Criadores', 'ph.tutos.t': 'Tutoriais', 'ph.tutos.d': 'Aprenda a criar e instalar temas, passo a passo.', 'ph.outils.t': 'Ferramentas', 'ph.outils.d': 'As ferramentas da comunidade para criar, editar e instalar seus temas.', 'ph.creators.t': 'Os criadores', 'ph.creators.d': 'Os temas, ferramentas e tutoriais da comunidade, por criador.', 'ph.thanks.t': 'Agradecimentos', 'ph.thanks.d': 'Obrigado a todas as pessoas que mantêm o HyperBat vivo.', 'ph.bob.t': 'Temas do Bob', 'ph.bob.d': 'O tema HyperBat e os outros temas de Bob.', 'nav.resources': 'Recursos', 'nav.community': 'Comunidade', 'fo.title': 'O fórum', 'fo.soon': 'Tire dúvidas, apresente suas criações e converse com a comunidade no fórum.', 'fo.open': 'Abrir o fórum', 'nav.thanks': 'Agradecimentos', 'th.title': 'Agradecimentos', 'th.intro': 'O HyperBat existe graças a uma comunidade. Obrigado a todas as pessoas que contribuíram, seja qual for o lugar que ocuparam.', 'th.bob': 'O HyperBat foi criado por Bob Morane. Depois, membros da comunidade juntaram-se a ele para ajudá-lo a crescer. O tema dele também está disponível nos downloaders do Batocera e do RetroBat.', 'th.cr.title': 'Os criadores', 'th.cr.text': 'Obrigado aos criadores de temas e ferramentas, que compartilham o seu trabalho com todos. Os nomes estão em ordem alfabética.', 'th.pa.title': 'Parceiros', 'th.pa.text': 'Obrigado às equipes do Batocera, RetroBat, ScreenScraper e ARRM, que ajudam os nossos temas a chegar a mais pessoas.', 'cr.title': 'Os criadores', 'cr.intro': 'Os temas, ferramentas e tutoriais da comunidade, por criador.', 'cr.themes': 'temas', 'cr.theme1': 'tema', 'cr.tools': 'Ferramentas', 'cr.tutos': 'Tutoriais', 'cr.see': 'Ver os temas', 'cr.count': 'criadores', 'cr.games': 'jogos', 'cr.collection': 'coleção', 'cr.collections': 'coleções', 'cr.artwork': 'artwork', 'cr.systems': 'sistema', 'cr.defaults': 'padrão',
     'hero.title': 'O retrogaming é para partilhar.', 'hero.sub': 'Descubra, crie e personalize a sua experiência de jogo com a comunidade HyperBat.', 'hero.btn': 'Abrir a vitrine',
@@ -517,6 +533,32 @@ function driveThumb(box, id, w, name) {
   var im = new Image(); im.onerror = function () { box.style.backgroundImage = ''; phFill(box, name); }; im.src = u;
 }
 function btnLabel(url) { return /drive\.google\.com|download|\.zip|\.exe/i.test(url || '') ? t('tools.dl') : t('tools.open'); }
+function featBadge(v) { var k = { 'nouveau': 'feat.new', 'a-la-une': 'feat.top', 'a-ne-pas-manquer': 'feat.must' }[v]; return k ? el('span', 'fbadge', t(k)) : null; }
+function withBadge(b, v) { var bd = featBadge(v); if (bd) b.insertBefore(bd, b.firstChild); return b; }
+/* Éléments en vedette (max. 2, choisis dans l'onglet « Mise en avant » de l'admin de la vitrine). */
+function featuredItems() {
+  var out = [];
+  ['outils', 'tutoriels', 'autres-themes-bob'].forEach(function (id) { modalItems(id).forEach(function (it) { if (it.vedette) out.push({ it: it, list: id }); }); });
+  var one = linkById('themes-hyperbat'); if (one && one.vedette) out.push({ it: one, list: 'themes-hyperbat', single: true });
+  return out.slice(0, 2);
+}
+function featCard(f) {
+  var it = f.it, r = f.single ? { name: it.name, description: it.description || '', tr: false } : loc(f.list, it);
+  var link = it.downloadUrl || it.youtubeUrl || it.url || '';
+  var c = el('div', 'card'), info = el('div', 't');
+  info.appendChild(withBadge(el('b', null, r.name), it.vedette));
+  if (it.creator) info.appendChild(credEl(it.creator, 'muted'));
+  if (r.description && (lang === 'fr' || r.tr)) info.appendChild(el('span', 'muted desc', r.description.replace(/\s*\n\s*/g, ' ')));
+  if (/^https?:\/\//.test(link)) { var a = el('a', 'btn', it.youtubeUrl && !it.downloadUrl ? t('feat.watch') : btnLabel(link)); a.href = link; a.target = '_blank'; a.rel = 'noopener'; info.appendChild(a); }
+  c.appendChild(info); return c;
+}
+function renderFeatured() {
+  var box = $('feat'), home = $('view-home'), list = $('featList');
+  list.textContent = '';
+  var items = Array.isArray(DATA.links) ? featuredItems() : [];
+  box.hidden = !items.length; home.classList.toggle('has-feat', items.length > 0);
+  items.forEach(function (f) { list.appendChild(featCard(f)); });
+}
 function cred(n) { var w = { fr: ' et ', en: ' and ', es: ' y ', pt: ' e ' }[lang] || ' et '; return (n || '').replace(/ (et|and|y|e|&) /gi, w); }
 
 /* Créditeur : petits avatars + noms (« Dav et Christophe »). */
@@ -770,12 +812,14 @@ function renderLinks() {
   function tutoCard(it) {
     var a = el('a', 'card'); a.href = safeUrl(it.youtubeUrl); a.target = '_blank'; a.rel = 'noopener';
     var img = el('div', 'img play'); var th = ytThumb(it); if (th) img.style.backgroundImage = 'url("' + th + '")';
-    var info = el('div', 't'); info.appendChild(el('b', null, loc('tutoriels', it).name)); info.appendChild(credEl(it.creator, 'muted'));
+    var info = el('div', 't'); info.appendChild(withBadge(el('b', null, loc('tutoriels', it).name), it.vedette)); info.appendChild(credEl(it.creator, 'muted'));
     a.appendChild(img); a.appendChild(info); return a;
   }
   var used = {};
+  var featTutos = tutos.filter(function (x) { return x.vedette; });
+  if (featTutos.length) { ta.appendChild(el('h3', 'grp', t('feat.title'))); featTutos.forEach(function (it) { used[it.id] = 1; ta.appendChild(tutoCard(it)); }); }
   TUTO_GROUPS.forEach(function (g) {
-    var list = g[1].map(function (id) { return tutos.filter(function (x) { return x.id === id; })[0]; }).filter(Boolean);
+    var list = g[1].map(function (id) { return tutos.filter(function (x) { return x.id === id; })[0]; }).filter(Boolean).filter(function (x) { return !x.vedette; });
     list.forEach(function (x) { used[x.id] = 1; });
     if (!list.length) return;
     ta.appendChild(el('h3', 'grp', t(g[0])));
@@ -789,7 +833,7 @@ function renderLinks() {
     var c = el('div', 'card'); var img = el('div', 'img fit'); var id = driveId(it.imageUrl);
     var r = loc('outils', it);
     if (id) driveThumb(img, id, 400, r.name);
-    var info = el('div', 't'); info.appendChild(el('b', null, r.name)); info.appendChild(credEl(it.creator, 'muted'));
+    var info = el('div', 't'); info.appendChild(withBadge(el('b', null, r.name), it.vedette)); info.appendChild(credEl(it.creator, 'muted'));
     if (r.description && (lang === 'fr' || r.tr)) info.appendChild(el('span', 'muted desc', r.description.replace(/\s*\n\s*/g, ' ')));
     var link = it.downloadUrl || '';
     if (/^https?:\/\//.test(link)) { var b = el('a', 'btn', btnLabel(link)); b.href = link; b.target = '_blank'; b.rel = 'noopener'; info.appendChild(b); }
@@ -801,8 +845,10 @@ function renderLinks() {
     ['tools.g3', ['item-1790413714606-697774', 'item-1790414022335-634335']]
   ];
   var allTools = modalItems('outils'), usedT = {};
+  var featTools = allTools.filter(function (x) { return x.vedette; });
+  if (featTools.length) { oa.appendChild(el('h3', 'grp', t('feat.title'))); featTools.forEach(function (it) { usedT[it.id] = 1; oa.appendChild(toolCard(it)); }); }
   TOOL_GROUPS.forEach(function (g) {
-    var list = g[1].map(function (id) { return allTools.filter(function (x) { return x.id === id; })[0]; }).filter(Boolean);
+    var list = g[1].map(function (id) { return allTools.filter(function (x) { return x.id === id; })[0]; }).filter(Boolean).filter(function (x) { return !x.vedette; });
     list.forEach(function (x) { usedT[x.id] = 1; });
     if (!list.length) return;
     oa.appendChild(el('h3', 'grp', t(g[0])));
@@ -881,7 +927,7 @@ function loadForum() {
   if (FORUM_PREVIEW) { FORUM = FORUM_PREVIEW; renderForum(); return; }
   fetch('data/forum.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { FORUM = d; renderForum(); }, function () { FORUM = null; renderForum(); });
 }
-function renderAll() { renderStatic(); renderThemes(); renderPack(); renderLinks(); renderCreators(); renderForum(); }
+function renderAll() { renderStatic(); renderThemes(); renderPack(); renderLinks(); renderFeatured(); renderCreators(); renderForum(); }
 
 function init() {
   var hi = document.querySelector('#hero img'); if (hi) document.documentElement.style.setProperty('--hero', 'url("' + hi.getAttribute('src') + '")');
@@ -916,7 +962,7 @@ function init() {
   window.addEventListener('hashchange', route); route();
   fetchJson('themes.json').then(function (d) { DATA.themes = d; }, function () { DATA.themes = 'err'; }).then(renderThemes).then(renderCreators);
   fetchJson('themePacks.json').then(function (d) { DATA.packs = d; }, function () { DATA.packs = 'err'; }).then(renderPack);
-  fetchJson('links.json').then(function (d) { DATA.links = d; }, function () { DATA.links = 'err'; }).then(loadTr).then(renderLinks).then(renderCreators);
+  fetchJson('links.json').then(function (d) { DATA.links = d; }, function () { DATA.links = 'err'; }).then(loadTr).then(renderLinks).then(renderFeatured).then(renderCreators);
 }
 init();
 </script>
