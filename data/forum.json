@@ -1,10 +1,16 @@
 {
-  "updated": "2026-12-03T05:12:09.376Z",
+  "updated": "2026-12-04T06:03:30.441Z",
   "items": [
+    {
+      "title": "Merci Bob!",
+      "link": "https://retrogaminghyperbat.forumotion.com/t3-merci-bob",
+      "date": "2026-12-03T23:23:02.000Z",
+      "author": "Huhe-8554"
+    },
     {
       "title": "DETOURAGE IMAGE : Astuces en vidéo",
       "link": "https://retrogaminghyperbat.forumotion.com/t10-detourage-image-astuces-en-video",
-      "date": "2026-11-25T20:20:14.000Z",
+      "date": "2026-12-03T23:17:46.000Z",
       "author": "Bob Morane"
     },
     {
@@ -24,12 +30,6 @@
       "link": "https://retrogaminghyperbat.forumotion.com/t7-roni-theme-raizing-demo-en-video",
       "date": "2026-11-25T20:16:14.000Z",
       "author": "Bob Morane"
-    },
-    {
-      "title": "Pour quitter",
-      "link": "https://retrogaminghyperbat.forumotion.com/t6-pour-quitter",
-      "date": "2026-11-25T18:24:46.000Z",
-      "author": "Huhe-8554"
     }
   ]
 }
